@@ -19,8 +19,6 @@ job_build_1:
     - docker push "$CI_DOCKERHUB_USERNAME"/paymentservice:latest
     - docker push "$CI_DOCKERHUB_USERNAME"/emailservice:latest
     - docker image prune -f
-  rules:
-    - when: never
 job_build_2:
   stage: build
   tags: 
@@ -32,13 +30,13 @@ job_build_2:
     - docker build -t "$CI_DOCKERHUB_USERNAME"/frontend:latest ./src/frontend
     - docker build -t "$CI_DOCKERHUB_USERNAME"/checkoutservice:latest ./src/checkoutservice
     - docker build -t "$CI_DOCKERHUB_USERNAME"/loadgenerator:latest ./src/loadgenerator
+    - docker build -t "$CI_DOCKERHUB_USERNAME"/cartservice:latest ./src/cartservice
     - docker push "$CI_DOCKERHUB_USERNAME"/recommendationservice:latest
     - docker push "$CI_DOCKERHUB_USERNAME"/frontend:latest
     - docker push "$CI_DOCKERHUB_USERNAME"/checkoutservice:latest
     - docker push "$CI_DOCKERHUB_USERNAME"/loadgenerator:latest
+    - docker build -t "$CI_DOCKERHUB_USERNAME"/cartservice:latest
     - docker image prune -f
-  rules:
-    - when: never
 job_pull:
   stage: pull
   tags:
@@ -57,7 +55,7 @@ job_pull:
     - docker pull "$CI_DOCKERHUB_USERNAME/frontend:latest"
     - docker pull "$CI_DOCKERHUB_USERNAME/checkoutservice:latest"
     - docker pull "$CI_DOCKERHUB_USERNAME/loadgenerator:latest"
-
+    - docker pull "$CI_DOCKERHUB_USERNAME"/cartservice:latest
     # Tag lại image (đổi tên local)
     - docker tag "$CI_DOCKERHUB_USERNAME/adservice:latest" adservice:latest
     - docker tag "$CI_DOCKERHUB_USERNAME/productcatalog:latest" productcatalog:latest
@@ -69,8 +67,7 @@ job_pull:
     - docker tag "$CI_DOCKERHUB_USERNAME/frontend:latest" frontend:latest
     - docker tag "$CI_DOCKERHUB_USERNAME/checkoutservice:latest" checkoutservice:latest
     - docker tag "$CI_DOCKERHUB_USERNAME/loadgenerator:latest" loadgenerator:latest
-  rules:
-    - when: never
+    - docker tag "$CI_DOCKERHUB_USERNAME/cartservice:latest" cartservice:latest
 job_deploy:
   stage: deploy
   tags:
@@ -79,9 +76,6 @@ job_deploy:
     - job_build_2
   script:
     - docker compose up -d
-  rules:
-    - changes:
-      - docker-compose.yml
 
 
   
