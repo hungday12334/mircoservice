@@ -19,6 +19,8 @@ job_build_1:
     - docker push "$CI_DOCKERHUB_USERNAME"/paymentservice:latest
     - docker push "$CI_DOCKERHUB_USERNAME"/emailservice:latest
     - docker image prune -f
+  rules:
+    - when: never
 job_build_2:
   stage: build
   tags: 
@@ -35,6 +37,8 @@ job_build_2:
     - docker push "$CI_DOCKERHUB_USERNAME"/checkoutservice:latest
     - docker push "$CI_DOCKERHUB_USERNAME"/loadgenerator:latest
     - docker image prune -f
+  rules:
+    - when: never
 job_pull:
   stage: pull
   tags:
@@ -65,7 +69,8 @@ job_pull:
     - docker tag "$CI_DOCKERHUB_USERNAME/frontend:latest" frontend:latest
     - docker tag "$CI_DOCKERHUB_USERNAME/checkoutservice:latest" checkoutservice:latest
     - docker tag "$CI_DOCKERHUB_USERNAME/loadgenerator:latest" loadgenerator:latest
-
+  rules:
+    - when: never
 job_deploy:
   stage: deploy
   tags:
@@ -74,5 +79,9 @@ job_deploy:
     - job_build_2
   script:
     - docker compose up -d
+  rules:
+    - changes:
+      - docker-compose.yml
+
 
   

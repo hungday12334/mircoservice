@@ -11,7 +11,7 @@ services:
       - DISABLE_PROFILER=1
 
   cartservice:
-    image: cartservice:v2
+    image: cartservice:latest
     platform: linux/amd64
     environment:
       - REDIS_ADDR=redis-cart:6379
