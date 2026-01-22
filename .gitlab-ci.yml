@@ -7,7 +7,7 @@ job_build_1:
     - test
   script:
     - docker build -t "$CI_DOCKERHUB_USERNAME"/adservice:latest ./src/adservice
-    - docker build -t "$CI_DOCKERHUB_USERNAME"/productcatalog:latest ./src/productcatalog
+    - docker build -t "$CI_DOCKERHUB_USERNAME"/productcatalog:latest ./src/productcatalogservice
     - docker build -t "$CI_DOCKERHUB_USERNAME"/shippingservice:latest ./src/shippingservice
     - docker build -t "$CI_DOCKERHUB_USERNAME"/currencyservice:latest ./src/currencyservice
     - docker build -t "$CI_DOCKERHUB_USERNAME"/paymentservice:latest ./src/paymentservice
