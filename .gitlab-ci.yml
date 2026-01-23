@@ -30,7 +30,7 @@ job_build_2:
     - docker build -t "$CI_DOCKERHUB_USERNAME"/frontend:latest ./src/frontend
     - docker build -t "$CI_DOCKERHUB_USERNAME"/checkoutservice:latest ./src/checkoutservice
     - docker build -t "$CI_DOCKERHUB_USERNAME"/loadgenerator:latest ./src/loadgenerator
-    - docker build -t "$CI_DOCKERHUB_USERNAME"/cartservice:latest ./src/cartservice
+    - docker build -t "$CI_DOCKERHUB_USERNAME"/cartservice:latest ./src/cartservice/src
     - docker push "$CI_DOCKERHUB_USERNAME"/recommendationservice:latest
     - docker push "$CI_DOCKERHUB_USERNAME"/frontend:latest
     - docker push "$CI_DOCKERHUB_USERNAME"/checkoutservice:latest
