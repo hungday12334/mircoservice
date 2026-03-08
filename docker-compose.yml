@@ -86,6 +86,7 @@ services:
       - CHECKOUT_SERVICE_ADDR=checkoutservice:5050
       - AD_SERVICE_ADDR=adservice:9555
       - ENABLE_PROFILER=0
+      - SHOPPING_ASSISTANT_SERVICE_ADDR=frontend:8080
     depends_on:
       - productcatalogservice
       - currencyservice
